@@ -1,14 +1,11 @@
 import axios from "axios";
 import { TMDBResponse, Movie, TVShow, MovieDetail, TVDetail, Credits, VideoResponse } from "@/types/tmdb";
 
-const TMDB_API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZTVhNTk3ZThhOGIzYjAxMDNmNTFiMjQ3ZGNlZGIwZSIsInN1YiI6IjYzZTBhNTJiY2QyMDQ2MDA4MWUyYjc3NyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.ilB2m8xDnx3sNpkSMxUlOrWb9EINrAekXfwV-3Ksowg";
-const BASE_URL = "https://api.themoviedb.org/3";
-
 const api = axios.create({
-  baseURL: BASE_URL,
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
   headers: {
     accept: "application/json",
-    Authorization: `Bearer ${TMDB_API_KEY}`,
+    Authorization: `Bearer ${process.env.NEXT_PUBLIC_TMDB_API_KEY}`,
   },
 });
 
@@ -17,6 +14,8 @@ export const tmdb = {
     const { data } = await api.get(`/${type}/popular`, {
       params: { language: "en-US", page },
     });
+
+
     return data;
   },
   getTopRated: async (type: "movie" | "tv", page: number = 1): Promise<TMDBResponse<Movie | TVShow>> => {
